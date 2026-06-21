@@ -1,0 +1,745 @@
+/* ==========================================================================
+   🏛️ THE APEX LOGISTICS ARCHITECTURE SPECIFICATION
+   ==========================================================================
+   Project:     PrintMon 2 (Enterprise Label Engine)
+   Release:     2026.1.4 (Zenith Production Standard)
+   Design System: Industrial Swiss-Grid / High-Velocity Fulfillment Context
+   Scale:        4px Atomic Baseline Matrix
+   Immutability: Absolute.
+   ========================================================================== */
+
+/* ==========================================================================
+   01. DESIGN TOKENS & SYSTEM VARIABLE CORES
+   ========================================================================== */
+:root {
+	/*--- Colorways: Typography & Planes ---*/
+	--slate-50:  #f8fafc;
+	--slate-100: #f1f5f9;
+	--slate-200: #e2e8f0;
+	--slate-300: #cbd5e1;
+	--slate-400: #94a3b8;
+	--slate-500: #64748b;
+	--slate-600: #475569;
+	--slate-700: #334155;
+	--slate-800: #1e293b;
+	--slate-900: #0f172a;
+	--slate-950: #020617;
+
+	/*--- Functional Color Mappings ---*/
+	--canvas:           var(--slate-100);
+	--surface:          #ffffff;
+	--surface-elevated:   var(--slate-50);
+	--border-subtle:     rgba(15, 23, 42, 0.06);
+	--border-regular:    var(--slate-200);
+	--border-prominent:   var(--slate-400);
+
+	/*--- Ink Variables ---*/
+	--text-primary:       var(--slate-900);
+	--text-secondary:     var(--slate-600);
+	--text-muted:         var(--slate-400);
+	--text-on-dark:       #ffffff;
+
+	/*--- High-Contrast Operational Brand Anchors ---*/
+	--brand-amber:        #d97a06;
+	--brand-amber-deep:   #b76405;
+	--brand-amber-glow:   rgba(217, 122, 6, 0.12);
+	--brand-blue:         #3b82f6;
+	--brand-blue-dark:    #1d4ed8;
+	
+	/*--- Industrial Risk Classes ---*/
+	--alert-danger:        #dc2626;
+	--alert-danger-bg:     #fef2f2;
+	--alert-danger-bound: #fca5a5;
+
+	/*--- Dimensional & Geometric Constants ---*/
+	--radius-full:         9999px;
+	--radius-xl:           16px;
+	--radius-lg:           12px;
+	--radius-md:           8px;
+	--radius-sm:           4px;
+	--radius-xs:           2px;
+
+	/*--- Ergonomic Optical Layers (Volumetric Shadows) ---*/
+	--shadow-static-sm:   0 1px 2px 0 rgba(15, 23, 42, 0.04);
+	--shadow-static-md:   0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+	--shadow-static-lg:   0 10px 15px -3px rgba(15, 23, 42, 0.04), 0 4px 6px -4px rgba(15, 23, 42, 0.02);
+	
+	/*--- Kinetic Dynamic State Changes ---*/
+	--shadow-hover-lg:    0 20px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+	--shadow-hover-xl:    0 25px 50px -12px rgba(15, 23, 42, 0.1);
+	--shadow-focus-ring:  0 0 0 3px rgba(217, 122, 6, 0.24);
+
+	/*--- Hardware Accelerated Physics Engine Profiles ---*/
+	--motion-instant:     80ms cubic-bezier(0.16, 1, 0.3, 1);
+	--motion-swift:       160ms cubic-bezier(0.16, 1, 0.3, 1);
+	--motion-standard:    240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   02. STRICT STANDARD RESETS & BOX MODEL NORMALIZATION
+   ========================================================================== */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	vertical-align: baseline;
+	-webkit-tap-highlight-color: transparent;
+}
+
+html {
+	scroll-behavior: smooth;
+	text-size-adjust: 100%;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	background-color: var(--canvas);
+	color: var(--text-primary);
+	font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 13.5px;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: -0.01em;
+	min-height: 100vh;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	overflow-x: hidden;
+	padding-bottom: 80px;
+}
+
+/* ==========================================================================
+   03. TYPOGRAPHY ENGINE & TEXT INTERACTION LAYERS
+   ========================================================================== */
+h1 {
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+	color: var(--text-on-dark);
+}
+
+h2 {
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: 0.03em;
+	color: var(--slate-800);
+	text-transform: uppercase;
+	padding-bottom: 8px;
+	margin-bottom: 16px;
+	border-bottom: 2px solid var(--brand-amber);
+	user-select: none;
+}
+
+p {
+	display: block;
+	color: var(--text-secondary);
+	font-size: 13px;
+	line-height: 1.53;
+	margin-bottom: 12px;
+}
+
+span, i, label {
+	display: inline-block;
+}
+
+i {
+	font-style: italic;
+	color: var(--text-secondary);
+}
+
+strong {
+	font-weight: 600;
+}
+
+/* Optimized Structural Risk Assertions */
+p strong u font,
+p strong span,
+strong font[color="red"],
+span[style*="color: red"],
+font[color="red"] {
+	color: var(--alert-danger);
+	background-color: var(--alert-danger-bg);
+	border: 1px solid var(--alert-danger-bound);
+	font-weight: 700;
+	text-transform: uppercase;
+	font-style: normal;
+	letter-spacing: 0.04em;
+	padding: 1px 4px;
+	border-radius: var(--radius-sm);
+	font-size: 11px;
+	display: inline-block;
+	text-decoration: none;
+}
+
+::selection {
+	background-color: var(--brand-amber-glow);
+	color: var(--brand-amber-deep);
+}
+
+/* ==========================================================================
+   04. PERSISTENT SYSTEM SHELL LAYOUTS & USER BADGES
+   ========================================================================== */
+.page-header {
+	max-width: 1440px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 16px 32px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 16px;
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	background-color: var(--slate-900);
+	border-bottom: 1px solid var(--slate-800);
+	box-shadow: var(--shadow-static-md);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+.page-header .tagline {
+	color: var(--slate-400);
+	font-family: "Lora", Georgia, serif;
+	font-style: italic;
+	font-size: 13.5px;
+	letter-spacing: -0.01em;
+	border-left: 1px solid var(--slate-700);
+	padding-left: 16px;
+	user-select: none;
+}
+
+/* Compact Monochromatic Operator Badge Container (Removed large layout labels) */
+.page-header .session-badge {
+	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	
+	background-color: #000000;
+	color: #ffffff;
+	border: 1px solid #ffffff;
+	
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-weight: 700;
+	font-size: 11px;
+	letter-spacing: 0.02em;
+	padding: 4px 10px;
+	
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-static-sm);
+	user-select: none;
+	animation: badgePulse var(--motion-standard) ease-out;
+}
+
+@keyframes badgePulse {
+	from { transform: scale(0.95); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+
+.page-shell {
+	max-width: 1440px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 32px;
+	animation: appShellFadeIn var(--motion-standard) ease-out forwards;
+}
+
+@keyframes appShellFadeIn {
+	from { opacity: 0; transform: translateY(4px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   05. MACRO VIEW GRIDS (TOP WORKSPACE / MAIN GRIDS)
+   ========================================================================== */
+.grid-container-top {
+	display: grid;
+	grid-template-columns: 320px 1fr;
+	gap: 24px;
+	margin-bottom: 24px;
+	align-items: start;
+}
+
+.grid-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	gap: 24px;
+	margin-bottom: 24px;
+	align-items: start;
+}
+
+.grid-container > div,
+.buttonsleft,
+.buttonsright {
+	background-color: var(--surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-xl);
+	padding: 24px;
+	box-shadow: var(--shadow-static-sm);
+	transition: border-color var(--motion-swift), box-shadow var(--motion-swift), transform var(--motion-swift);
+}
+
+.grid-container > div:hover,
+.buttonsleft:hover,
+.buttonsright:hover {
+	border-color: rgba(15, 23, 42, 0.1);
+	box-shadow: var(--shadow-static-lg);
+}
+
+.grid-container > div:empty {
+	display: none;
+}
+
+/* ==========================================================================
+   06. WORKSTATION INPUT CORE COMPONENTS (PM1BOX MODULE)
+   ========================================================================== */
+.pm1box {
+	background-color: var(--surface);
+	border: 1px solid var(--border-regular);
+	border-radius: var(--radius-xl);
+	padding: 24px 20px;
+	box-shadow: var(--shadow-static-lg);
+	display: flex;
+	flex-direction: column;
+	align-self: start;
+	position: relative;
+	overflow: hidden;
+
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 4px;
+		background: linear-gradient(90deg, var(--brand-amber), var(--brand-amber-deep));
+	}
+
+	br {
+		display: none;
+	}
+
+	span:first-of-type {
+		display: block;
+		text-align: center;
+		color: var(--text-secondary);
+		font-size: 12.5px;
+		font-weight: 500;
+		margin-bottom: 20px;
+		letter-spacing: -0.01em;
+	}
+
+	div:first-of-type {
+		padding-left: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin-bottom: 20px;
+		background-color: var(--slate-50);
+		padding: 12px;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-regular);
+	}
+
+	.titletext {
+		display: block;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--slate-800);
+		margin-top: 14px;
+		margin-bottom: 6px;
+
+		i {
+			display: block;
+			font-weight: 400;
+			font-size: 11.5px;
+			color: var(--text-secondary);
+			margin-top: 2px;
+			margin-bottom: 4px;
+		}
+	}
+}
+
+/* ==========================================================================
+   07. QUICK ACTION PRINT MATRIX & BULK MATRIX COMPONENT
+   ========================================================================== */
+.buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.buttonsleft,
+.buttonsright {
+	flex: 1 1 340px;
+	margin: 0;
+
+	br {
+		display: block;
+		content: "";
+		margin-top: 8px;
+	}
+}
+
+.buttonsleft p:has(input#quantitySticker) {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	color: var(--slate-700);
+	margin-top: 12px;
+	margin-bottom: 8px;
+}
+
+/* Single Consolidated Definition for Bulk Module Container */
+.multiBox {
+	background-color: var(--surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-xl);
+	padding: 24px;
+	box-shadow: var(--shadow-static-sm);
+	transition: border-color var(--motion-swift), box-shadow var(--motion-swift);
+	
+	width: 100%;
+	max-width: 640px;
+	margin: 0 auto;
+}
+
+.multiBox:hover {
+	border-color: rgba(15, 23, 42, 0.1);
+	box-shadow: var(--shadow-static-lg);
+}
+
+.multiBox h2 {
+	margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   08. CONTROL ENGINE DATA FIELDS & FORM PERFECTION
+   ========================================================================== */
+input[type="text"],
+select,
+textarea {
+	width: 100%;
+	background-color: var(--surface);
+	color: var(--text-primary);
+	border: 1px solid var(--border-prominent);
+	border-radius: var(--radius-sm);
+	font-family: inherit;
+	font-size: 13.5px;
+	padding: 8px 12px;
+	transition: border-color var(--motion-swift), box-shadow var(--motion-swift), background-color var(--motion-swift);
+}
+
+input[type="text"] {
+	height: 36px;
+}
+
+input[type="text"]#quantity,
+input[type="text"]#quantitySticker,
+input[type="text"]#hazmatPallet,
+input[type="text"]#issPallet {
+	width: 64px;
+	display: inline-block;
+	text-align: center;
+	font-weight: 700;
+	color: var(--slate-900);
+	background-color: var(--slate-50);
+	border-color: var(--slate-300);
+}
+
+input[type="text"]#quantity {
+	width: 100%;
+	margin-top: 4px;
+}
+
+textarea {
+	resize: vertical;
+	min-height: 120px;
+	line-height: 1.6;
+	background-color: var(--slate-50);
+	border-color: var(--slate-300);
+	margin-bottom: 16px;
+}
+
+select {
+	height: 36px;
+	cursor: pointer;
+	width: auto;
+	min-width: 150px;
+	margin-right: 4px;
+	margin-top: 4px;
+	margin-bottom: 4px;
+	background-color: var(--surface);
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+	outline: none;
+	background-color: var(--surface);
+	border-color: var(--brand-amber);
+	box-shadow: var(--shadow-focus-ring);
+}
+
+input[type="checkbox"] {
+	accent-color: var(--brand-amber);
+	cursor: pointer;
+	width: 15px;
+	height: 15px;
+	margin-right: 8px;
+	vertical-align: -2px;
+}
+
+.pm1box div input[type="checkbox"] {
+	margin-bottom: 4px;
+}
+
+label {
+	cursor: pointer;
+	user-select: none;
+	color: var(--slate-700);
+	font-weight: 500;
+	transition: color var(--motion-instant);
+
+	&:hover {
+		color: var(--brand-amber-deep);
+	}
+}
+
+/* ==========================================================================
+   09. REAL-TIME DATA PREVIEW CHIPS (LIVE FEEDBACK TOKENS)
+   ========================================================================== */
+#dropzonePreview,
+#issShelfPreview {
+	display: block;
+	font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+	font-weight: 700;
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--slate-900);
+	background-color: var(--slate-100);
+	border: 1px solid var(--slate-300);
+	border-radius: var(--radius-md);
+	padding: 10px 14px;
+	margin-top: 8px;
+	margin-bottom: 8px;
+	letter-spacing: 0.01em;
+	word-break: break-all;
+	position: relative;
+}
+
+#dropzonePreview:has(span.warning),
+#issShelfPreview:has(span.warning) {
+	font-family: inherit;
+	font-weight: 400;
+	color: var(--text-secondary);
+	background-color: var(--slate-50);
+}
+
+/* ==========================================================================
+   10. HIGH-VELOCITY BUTTON RUN PLATFORM (INTERACTIVITY LAYERS)
+   ========================================================================== */
+button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 34px;
+	padding: 6px 14px;
+	margin: 2px 4px 6px 0;
+	font-family: inherit;
+	font-weight: 600;
+	font-size: 12.5px;
+	letter-spacing: -0.01em;
+	color: var(--slate-700);
+	background-color: var(--surface);
+	border: 1px solid var(--slate-300);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-static-sm);
+	cursor: pointer;
+	user-select: none;
+	transition: border-color var(--motion-instant), color var(--motion-instant), background-color var(--motion-instant), transform var(--motion-instant), box-shadow var(--motion-instant);
+
+	&:hover {
+		border-color: var(--brand-amber);
+		color: var(--brand-amber-deep);
+		background-color: var(--surface);
+		box-shadow: var(--shadow-static-md);
+		transform: translateY(-0.5px);
+	}
+
+	&:active {
+		background-color: var(--slate-100);
+		transform: translateY(0);
+		box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	}
+
+	&:focus-visible {
+		outline: none;
+		border-color: var(--brand-amber);
+		box-shadow: var(--shadow-focus-ring);
+	}
+}
+
+.apmbutton {
+	width: 100%;
+	min-height: 40px;
+	background: linear-gradient(180deg, var(--slate-800) 0%, var(--slate-900) 100%);
+	color: var(--text-on-dark);
+	border: 1px solid var(--slate-950);
+	border-radius: var(--radius-md);
+	font-size: 13px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-top: 16px;
+	margin-bottom: 0;
+	box-shadow: var(--shadow-static-md);
+
+	&:hover {
+		background: linear-gradient(180deg, var(--brand-amber) 0%, var(--brand-amber-deep) 100%);
+		border-color: var(--brand-amber-deep);
+		color: var(--text-on-dark);
+		box-shadow: var(--shadow-hover-lg);
+		transform: translateY(-1px);
+	}
+
+	&:active {
+		background: var(--brand-amber-deep);
+		transform: translateY(0);
+	}
+}
+
+.button2 {
+	background-color: transparent;
+	color: var(--text-secondary);
+	border-color: transparent;
+	box-shadow: none;
+	font-weight: 500;
+	min-height: auto;
+	padding: 6px 12px;
+	margin: 0;
+
+	&:hover {
+		border-color: var(--border-regular);
+		color: var(--text-primary);
+		background-color: var(--surface);
+		box-shadow: var(--shadow-static-sm);
+		transform: none;
+	}
+}
+
+/* ==========================================================================
+   11. DATA SEPARATORS & TERMINUS BOUNDARIES
+   ========================================================================== */
+hr {
+	border: none;
+	height: 1px;
+	background-color: var(--border-regular);
+	margin: 24px 0;
+}
+
+footer.app-footer {
+	max-width: 1440px;
+	width: 100%;
+	margin-top: 56px;
+	padding: 24px 32px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-top: 1px solid var(--border-regular);
+	color: var(--text-secondary);
+	font-size: 12px;
+	user-select: none;
+}
+
+/* ==========================================================================
+   12. HIGH-RESILIENCY FLUID BREAKPOINTS & STAGE PRINT ISOLATORS
+   ========================================================================== */
+@media (max-width: 900px) {
+	.grid-container-top {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	.pm1box {
+		width: 100%;
+	}
+
+	.page-shell {
+		padding: 20px 16px;
+	}
+
+	.page-header {
+		padding: 16px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+
+		.tagline {
+			border-left: none;
+			padding-left: 0;
+			padding-top: 2px;
+			font-size: 12.5px;
+		}
+	}
+
+	.buttons {
+		flex-direction: column;
+		gap: 20px;
+	}
+	
+	.buttonsleft,
+	.buttonsright {
+		width: 100%;
+		flex: unset;
+	}
+	
+	select {
+		width: 100%;
+		margin-right: 0;
+	}
+}
+
+@media print {
+	/* Strict safety lockout layer: completely scrub all screen shell text, headers, 
+	   and user badge identifiers out of physical media outputs */
+	.page-header,
+	.page-header * ,
+	.session-badge,
+	#userSessionIndicator,
+	button,
+	select,
+	input,
+	textarea,
+	hr,
+	footer,
+	.app-footer {
+		display: none !important;
+		visibility: hidden !important;
+		opacity: 0 !important;
+		height: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	
+	body {
+		background-color: #ffffff;
+		padding: 0;
+		margin: 0;
+	}
+
+	.page-shell {
+		padding: 0 !important;
+		margin: 0 !important;
+		transform: none !important;
+		animation: none !important;
+	}
+}

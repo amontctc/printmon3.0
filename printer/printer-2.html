@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PrintMon 3 (Enterprise Label Engine)</title>
+	<link rel="icon" type="image/png" href="data:image/png;base64,Qk02AwAAAAAAADYAAAAoAAAAEAAAABAAAAABABgAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jAJn/AJn/Pi8jAJn/AJn/Pi8jPi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jAJn/AJn/Pi8jAJn/AJn/Pi8jPi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jAJn/AJn/Pi8jAJn/AJn/Pi8jPi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jAJn/AJn/Pi8jAJn/AJn/Pi8jPi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jAJn/AJn/Pi8jAJn/AJn/Pi8jPi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jAJn/AJn/Pi8jAJn/AJn/Pi8jPi8jPi8jPi8j////////////////////Pi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j////////////////////////Pi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j////////Pi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j////////Pi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j////////Pi8jPi8jPi8j////////Pi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j////////////////////////Pi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j////////////////////Pi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8jPi8j">
+	
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+	
+	<link href="style.css" rel="stylesheet">
+</head>
+
+<body id="body">
+
+	<header class="page-header">
+		<h1>Printmon 3</h1>
+		<span class="tagline">Gotta Print 'em All!</span>
+		<div id="userSessionIndicator" class="session-badge" style="display: none;">Connecting...</div>
+	</header>
+
+	<main class="page-shell">
+		
+		<div class="grid-container-top">
+			
+			<section class="pm1box">
+				<span>Label printing &amp; sticker tools</span>
+				
+				<div>
+					<label><input id="printafter" checked type="checkbox"> Print after scanning</label>
+					<label><input id="jumptoq" type="checkbox"> Jump to quantity</label>
+					<label><input id="nowhitespace" checked type="checkbox"> Trim whitespace characters</label>
+				</div>
+				
+				<div class="titletext"> Scan or Enter Barcode Data
+					<i>Limited to 43 Characters</i>
+					<input maxlength="43" id="barcodedata" type="text" autocomplete="off">
+				</div>
+				
+				<div class="titletext">Enter Display Text
+					<input maxlength="43" id="displaytext" type="text" autocomplete="off">
+				</div>
+				
+				<div class="titletext">Enter Quantity
+					<i>Maximum is 500</i>
+					<input maxlength="3" id="quantity" value="1" type="text">
+				</div>
+				
+				<button type="button" class="apmbutton" onclick="window.printlabel();">Print Label</button>
+			</section>
+
+			<section class="buttons">
+				<div class="buttonsleft">
+					<h2>Station Setup and Tote Stickers</h2>
+					<button type="button" onclick="window.printSticker(this.textContent);">Inbound Receive</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Problem Receive</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">ATAC</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Received Damages</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Needs Prep Receive</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Ready to Receive</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">dz-P-PREP</button>
+
+					<hr>
+
+					<h2>Damage-Related</h2>
+					<button type="button" onclick="window.printSticker(this.textContent);">Damaged</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Item orphaned from Set</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Broken Set</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Liquid Damages</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">CAUTION: BROKEN GLASS</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">DO NOT OPEN</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">dz-S-T-Damage</button>
+
+					<hr>
+
+					<h2>Item Quantity Sticker</h2>
+					<p>Quantity <input maxlength="3" id="quantitySticker" value="1" type="text"></p>
+					<button type="button" onclick="window.printQuantitySticker();">Print</button>
+				</div>
+
+				<div class="buttonsright">
+					<h2>Prep-Related</h2>
+					<button type="button" onclick="window.printSticker(this.textContent);">Needs ASINs</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Needs X-Stickers</button>
+					<button type="button" onclick="window.printSticker('ASINs do not scan'); window.printSticker('Please Re-Sticker');">ASINs do not scan, Please Re-Sticker</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Needs Bagging</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Needs Bubble Wrap</button>
+
+					<hr>
+
+					<h2>Misc. and AA communication</h2>
+					<button type="button" onclick="window.printSticker(this.textContent);">Received Non-Con</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">True Mis-ship</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Hazmat</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Scan csX</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Scan frX</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Scan FBA</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">dz-S-NON_CON</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">dz-S-Quarantine</button>
+					<button type="button" onclick="window.printSticker('Open internal boxes'); window.printSticker('Scan items inside');">Open internal boxes, Scan items inside</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Bad/No Transparency Code</button>
+					<button type="button" onclick="window.printSticker(this.textContent);">Bad/No Serial Number</button>
+				</div>
+			</section>
+		</div>
+
+		<div class="grid-container">
+			<div>
+				<h2>ISS Dropzone Generator</h2>
+				<p>Please check with your ISS representative to see available pallets.</p>
+				<select id="dropzoneDay" onchange="window.dropzonePreview();">
+					<option selected disabled value="default">Choose Day:</option>
+					<option value="Sun">Sunday</option>
+					<option value="Mon">Monday</option>
+					<option value="Tue">Tuesday</option>
+					<option value="Wed">Wednesday</option>
+					<option value="Thu">Thursday</option>
+					<option value="Fri">Friday</option>
+					<option value="Sat">Saturday</option>
+				</select>
+				<select id="dropzoneShift" onchange="window.dropzonePreview();">
+					<option selected disabled value="default">Choose Pallet:</option>
+					<option value="1">1</option>
+					<option value="2">2</option>
+				</select>
+				<p style="margin-top: 16px;">Preview:</p>
+				<div id="dropzonePreview">Please choose both a Day and Pallet Number.</div>
+				<button type="button" style="margin-top: 12px; width: 100%;" onclick="window.printDropzoneSticker();">Print ISS Dropzone Sticker</button>
+			</div>
+
+			<div>
+				<h2>ISS Ticket Shelf Generator</h2>
+				<p>Note: Shelves Y &amp; Z are for <strong><font color="red">HAZMAT ONLY</font></strong>!</p>
+				<select id="issShelfLetter" onchange="window.issShelfPreview();">
+					<option selected disabled value="default">Shelf Letter:</option>
+					<option value="A">A</option>
+					<option value="B">B</option>
+					<option value="C">C</option>
+					<option value="D">D</option>
+					<option value="E">E</option>
+					<option value="F">F</option>
+					<option value="G">G</option>
+					<option value="H">H</option>
+					<option value="Y">Y</option>
+					<option value="Z">Z</option>
+				</select>
+				<select id="issShelfNumber" onchange="window.issShelfPreview();">
+					<option selected disabled value="default">Shelf Number:</option>
+					<option value="01">01</option>
+					<option value="02">02</option>
+					<option value="03">03</option>
+					<option value="04">04</option>
+					<option value="05">05</option>
+					<option value="06">06</option>
+					<option value="07">07</option>
+					<option value="08">08</option>
+					<option value="09">09</option>
+					<option value="10">10</option>
+					<option value="11">11</option>
+					<option value="12">12</option>
+					<option value="13">13</option>
+					<option value="14">14</option>
+					<option value="15">15</option>
+				</select>
+				<p style="margin-top: 16px;">Preview:</p>
+				<div id="issShelfPreview">Please choose both a Shelf and Number.</div>
+				<button type="button" style="margin-top: 12px; width: 100%;" onclick="window.printissShelfSticker();">Print ISS Shelf Sticker</button>
+			</div>
+
+			<div>
+				<h2>ISS Hazmat Pallet Generator</h2>
+				<p>Please choose a pallet between 1 and 10.</p>
+				<p>Pallet 10 is for Totes only. Pallet 6 has been removed.</p>
+				<p style="margin: 16px 0 12px 0; font-weight: 600; color: var(--slate-700);">
+					ISS-HazmatPallet- <input maxlength="2" id="hazmatPallet" value="1" type="text">
+				</p>
+				<button type="button" style="width: 100%;" onclick="window.printHazmatPalletSticker();">Print Pallet Sticker</button>
+			</div>
+		</div>
+
+		<div class="grid-container">
+			<div>
+				<h2>ISS Ticket Pallet Generator</h2>
+				<p>Please choose a pallet between 1 and 12.</p>
+				<p style="margin: 16px 0 12px 0; font-weight: 600; color: var(--slate-700);">
+					ISS-Pallet- <input maxlength="2" id="issPallet" value="1" type="text">
+				</p>
+				<button type="button" style="width: 100%;" onclick="window.printTicketPalletSticker();">Print Pallet Sticker</button>
+			</div>
+			
+			<div></div>
+		</div>
+
+		<hr>
+
+		<section class="multiBox">
+			<h2>Multiple ASIN Printer Matrix</h2>
+			<textarea id="textAreaID" placeholder="Scan, scan, scan or paste multiple sequential barcodes here (one asset record per text line)..."></textarea>
+			<button type="button" class="apmbutton" style="margin-top:0;" onclick="window.printBulk();">Print Bulk System Run</button>
+		</section>
+
+		<footer class="app-footer">
+			<span>PrintMon 2 &bull; v2026.1.4 Enterprise Engineering Standard</span>
+			<button class="button2" type="button" onclick="alert('PrintMon 2 [Release v2026.1.4]\n\nOptimized High-Velocity Industrial Zenith Production Engine with Strict Serverless Lockout Guard Vectors.');">About Engine</button>
+		</footer>
+	</main>
+
+	<script src="main.js"></script>
+</body>
+</html>
